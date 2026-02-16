@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ata de Reunião Live Consultoria - 07 de Novembro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS COMPLETO AQUI (Reset, Tokens, Utilitários, Animações) */
+    :root {
+      --primary-bg: #06192a; /* Azul Petróleo */
+      --card-bg: #0A243D;    /* Azul Escuro Cards */
+      --accent-color: #00e800; /* Verde Vibrante */
+      --text-primary: #ffffff;
+      --text-muted: #cccccc;
+      --font-primary: 'Poppins', sans-serif;
+      --font-secondary: 'Merriweather', serif; /* Apenas para Diagnósticos */
+      --border-color: rgba(255, 255, 255, 0.1);
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 3rem;
+      --header-height: 80px;
+    }
+
+    /* Reset Básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--primary-bg);
+      background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-primary);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Tipografia */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-primary);
+      color: var(--text-primary);
+      margin-bottom: var(--space-sm);
+      line-height: 1.2;
+    }
+    h1 { font-size: 2.5rem; font-weight: 700; }
+    h2 { font-size: 2rem; font-weight: 600; }
+    h3 { font-size: 1.75rem; font-weight: 600; }
+    h4 { font-size: 1.5rem; font-weight: 600; }
+    p {
+      margin-bottom: var(--space-sm);
+      color: var(--text-muted);
+    }
+    strong {
+        color: var(--text-primary);
+    }
+    ul, ol {
+      margin-left: var(--space-md);
+      margin-bottom: var(--space-sm);
+      color: var(--text-muted);
+    }
+    ul li, ol li {
+      margin-bottom: 0.5rem;
+    }
+    ul.no-indent {
+        margin-left: 0;
+        list-style: none;
+    }
+    ul.no-indent li {
+        margin-bottom: 0.25rem;
+    }
+    ul.no-indent li strong {
+        display: inline-block;
+        min-width: 150px; /* Adjust as needed */
+        margin-right: 0.5rem;
+    }
+    
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-sm);
+    }
+    .grid {
+      display: grid;
+      gap: var(--space-md);
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .flex {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .flex-col {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+    .flex-item {
+        flex: 1;
+    }
+
+    /* Componentes */
+    .header {
+      background-color: var(--card-bg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      min-height: var(--header-height);
+    }
+    .header .logo {
+      height: 50px;
+      vertical-align: middle;
+      margin-right: 1rem;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      font-family: var(--font-secondary);
+    }
+    .header-title {
+        display: flex;
+        align-items: center;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: var(--space-md);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+    .card-title {
+        color: var(--accent-color);
+        margin-bottom: var(--space-sm);
+        font-family: var(--font-primary);
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+    
+    .button {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--primary-bg);
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      margin-top: var(--space-sm);
+    }
+    .button:hover {
+      background-color: #00c700; /* Slightly darker green */
+    }
+
+    /* Tabela Estilizada (para Plano de Ação) */
+    .responsive-table {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    .styled-table th, .styled-table td {
+      border: 1px solid var(--border-color);
+      padding: 0.8rem;
+      text-align: left;
+    }
+    .styled-table thead th {
+      background-color: rgba(0, 232, 0, 0.2); /* Verde vibrante transparente */
+      color: var(--accent-color);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .styled-table tbody tr:nth-child(odd) {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+    .styled-table tbody tr:hover {
+      background-color: rgba(0, 232, 0, 0.05);
+    }
+    .styled-table td {
+        color: var(--text-muted);
+    }
+    .styled-table td strong {
+        color: var(--text-primary);
+    }
+    
+    /* Animações */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--card-bg);
+      padding: var(--space-md);
+      text-align: center;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      margin-top: var(--space-lg);
+    }
+    .footer p {
+        margin-bottom: 0;
+        font-size: 0.9rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.75rem; }
+      h3 { font-size: 1.5rem; }
+      h4 { font-size: 1.25rem; }
+      .header h1 { font-size: 1.5rem; }
+      .header .logo { height: 40px; }
+      .container {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .card {
+        padding: var(--space-sm);
+      }
+      .styled-table thead {
+        display: none; /* Hide table headers on small screens */
+      }
+      .styled-table, .styled-table tbody, .styled-table tr, .styled-table td {
+        display: block;
+        width: 100%;
+      }
+      .styled-table tr {
+        margin-bottom: var(--space-sm);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+      }
+      .styled-table td {
+        text-align: right;
+        padding-left: 50%; /* Make room for pseudo-element labels */
+        position: relative;
+      }
+      .styled-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 50%;
+        padding-left: 0.8rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        text-align: left;
+      }
+      ul.no-indent li strong {
+        min-width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-title">
+        <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria Logo" class="logo">
+        <h1>Live Consultoria</h1>
+    </div>
+    <!-- No nav items for this document type -->
+  </header>
+
+  <main>
+    <section class="container fade-in">
+      <h2>Ata de Reunião do Conselho Gestor</h2>
+      <p class="intro-text">
+        Como Secretário Executivo de Alto Nível, apresento a seguir a Ata da Reunião de <strong>07 de Novembro</strong>,
+        documentando as deliberações e planos de ação. O registro visa garantir a clareza das decisões e a
+        responsabilidade (accountability) de cada participante, conforme o protocolo de governança corporativa.
+      </p>
+    </section>
+
+    <section class="container fade-in">
+      <div class="card">
+        <h3>1. Cabeçalho e Metadados</h3>
+        <ul class="no-indent">
+          <li><strong>Data da Reunião:</strong> 07 de Novembro (Ano não citado)</li>
+          <li><strong>Horário de Início/Fim:</strong> [HORÁRIO NÃO CITADO]</li>
+          <li><strong>Condutor (Chairperson):</strong> Luiz (Diretor/Gerente Geral)</li>
+          <li><strong>Participantes Presentes:</strong></li>
+            <ul>
+              <li>Seu Carlos | Sócio Sênior / Presidente do Conselho | Proprietário/Executivo Sênior</li>
+              <li>Cláudia | Gerente de Planejamento e Estratégia (Função inferida) | Gerencial</li>
+              <li>Elber | Gestor de Loja / Curador | Gerencial</li>
+              <li>Curuca | Dono da Área de Compras | Gerencial</li>
+              <li>Débora | Gerente de Marketing | Gerencial</li>
+              <li>Cléber | Especialista/Colaborador Interno | Técnico/Analista</li>
+            </ul>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container fade-in">
+      <div class="card">
+        <h3>2. Pauta e Objetivos</h3>
+        <p>A reunião teve como pautas e objetivos principais:</p>
+        <ul>
+          <li>Aprovação e detalhamento da parceria com a Casa dos Enxovais para a loja Goianita 85.</li>
+          <li>Definição da estratégia de vendas e faturamento para a Goianita 85.</li>
+          <li>Alinhamento de responsabilidades e investimentos na Goianita 85.</li>
+          <li>Revisão e atualização da política comercial e mix de produtos da Goianita.</li>
+          <li>Aprovação da implementação da metodologia 5S.</li>
+          <li>Reestruturação do departamento de compras, incluindo curadoria e negociação.</li>
+          <li>Discussão sobre novas parcerias e expansão (Goianita PRO, Ivana Menezes).</li>
+          <li>Análise da situação financeira, incluindo captação de recursos e propostas de imóvel.</li>
+          <li>Deliberações sobre questões operacionais da loja Goianita 85 (layout, funcionamento, energia).</li>
+          <li>Discussão sobre o desenvolvimento de uma nova marca/logo para a Goianita.</li>
+          <li>Leitura e aprovação do Estatuto e Conselho Gestor.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container fade-in">
+        <div class="card">
+            <h3>3. Registro de Hierarquia e Autoridade</h3>
+            <ul class="no-indent">
+                <li><strong>Parceria Casa dos Enxovais (Goianita 85):</strong> Luiz (Condutor) com aprovação do Conselho (representado por Seu Carlos).</li>
+                <li><strong>Definição de Parâmetros de Venda (85):</strong> Luiz (Condutor).</li>
+                <li><strong>Investimentos Goianita (Loja 85 - Fachada/Lona):</strong> Luiz (Condutor).</li>
+                <li><strong>Investimentos Parceiro (Loja 85 - Interno):</strong> Ítalo (Parceiro).</li>
+                <li><strong>Revisão Política Comercial:</strong> Luiz (Condutor) com input de Cláudia e Elber. Aprovação final do Conselho.</li>
+                <li><strong>Implementação 5S:</strong> Elber (Gestor de Loja) e Cléber (Especialista/Colaborador Interno).</li>
+                <li><strong>Curadoria de Novos Produtos (Compras):</strong> Conselho (Seu Carlos, Cláudia, Elber).</li>
+                <li><strong>Curadoria de Compras Diárias:</strong> Elber.</li>
+                <li><strong>Negociação e Compra:</strong> Curuca (Dono da Área de Compras).</li>
+                <li><strong>Aprovação de Novos Fornecedores/Produtos:</strong> Conselho (Seu Carlos, Cláudia, Elber, Curuca).</li>
+                <li><strong>Desenvolvimento Nova Marca/Logo:</strong> Luiz (Condutor) e Débora (Marketing), com aprovação do Conselho.</li>
+                <li><strong>Identificação de Imóveis para Garantia/Avaliação:</strong> Daniela (por solicitação de Curuca).</li>
+                <li><strong>Propostas de Venda/Incorporação de Imóvel:</strong> Conselho (Seu Carlos, Luiz).</li>
+                <li><strong>Busca por Financiamento:</strong> Luiz (Condutor).</li>
+                <li><strong>Ações Legais (RJ/Defesas):</strong> Alexandre e Dra. Andréa (Mencionados Advogados).</li>
+                <li><strong>Organograma e Estatuto do Conselho Gestor:</strong> Conselho Gestor (aprovação final).</li>
+                <li><strong>Questões Operacionais e Layout (Loja 85):</strong> Elber (Gestor de Loja) e Luiz (Condutor) com validação do Conselho.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="container fade-in">
+      <h2>4. Discussões e Deliberações</h2>
+
+      <div class="flex-col">
+        <div class="card flex-item">
+          <h4>Parceria com a Casa dos Enxovais (Loja Goianita 85)</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> Foi debatida a proposta de sublocação de parte da Goianita 85 para a Casa dos Enxovais (parceiro Ítalo). O parceiro não pagará aluguel nos primeiros 3 meses, com o acordo condicionado ao aumento do faturamento da Goianita 85. Foram definidos parâmetros de performance e responsabilidades de investimento.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> Houve resistência inicial de "Seu Carlos" quanto à ausência de pagamento de aluguel e questionamentos sobre os parâmetros de faturamento. A necessidade de pintar o piso foi recusada pelo parceiro. A questão do CNPJ do parceiro dentro da loja foi levantada.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li><strong>Contrato:</strong> Sublocação por 3 meses (91 dias) sem aluguel, baseado em performance de vendas.</li>
+                <li><strong>Parâmetros de Performance (base: média Nov/Dez do ano anterior):</strong>
+                  <ul>
+                    <li>Aumento de R$ 50.000 no faturamento: Parceiro pode ficar.</li>
+                    <li>Aumento de R$ 100.000 no faturamento: Parceiro fica e subloca a loja do lado (que seria entregue) para expansão.</li>
+                    <li>Aumento inferior a R$ 50.000: Parceiro não permanece.</li>
+                  </ul>
+                </li>
+                <li><strong>Investimentos:</strong>
+                  <ul>
+                    <li><strong>Goianita:</strong> Limpeza do ACM e fachada; instalação de quadro de lona com nome da loja (R$ 1.500 para duas lonas).</li>
+                    <li><strong>Parceiro Ítalo:</strong> Reformas internas e investimentos na montagem da loja, além de R$ 15.000 a R$ 18.000 em tráfego pago para o saldão de inauguração.</li>
+                  </ul>
+                </li>
+                <li><strong>Abertura:</strong> Soft open na primeira semana de dezembro; saldão de inauguração na segunda semana.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Revisão da Política Comercial e Mix de Produtos</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> Foi constatada a necessidade de atualização da política comercial devido a preços inconsistentes e estoque antigo. Propôs-se focar o mix de produtos no público primário, utilizando uma parcela para itens de "boi de piranha" (baixo preço) para atrair clientes.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> A dificuldade de alinhar a estratégia de preços com a rentabilidade e a gestão de produtos de alto giro versus produtos de combate.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li>Revisar a política comercial e preços com urgência.</li>
+                <li>Estruturar o mix de produtos com 80% focado no público-alvo principal e 20% em produtos de alto giro/preço atrativo.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Implementação da Metodologia 5S</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> Reconheceu-se a urgência em organizar e limpar a loja (5S) como pré-requisito para sistemas futuros. O material de treinamento já está pronto.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> A prioridade da preparação da loja 85 adiou a implementação geral do 5S.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li>Implementar o 5S na loja Goianita 85 antes da inauguração.</li>
+                <li>Cléber fornecerá o material de treinamento.</li>
+                <li>A implementação abrangente será agendada posteriormente.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Reestruturação do Departamento de Compras</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> Foi aprovada a reorganização do processo de compras, dividindo responsabilidades entre curadoria de produtos (Conselho e Elber) e negociação/compra (Curuca). Novos produtos e fornecedores deverão passar pelo Conselho.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> "Seu Carlos" expressou preocupação com a mudança de processos e a centralização de decisões. A empresa enfrenta dificuldades com acesso a novos fornecedores devido a pendências de RJ.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li><strong>Funções Separadas:</strong>
+                  <ul>
+                    <li><strong>Curadoria de Novos Produtos:</strong> Conselho (Seu Carlos, Cláudia, Elber) para definir tendências, design e qualidade.</li>
+                    <li><strong>Curadoria de Compras Diárias:</strong> Elber para identificar necessidades e oportunidades.</li>
+                    <li><strong>Negociação e Compra:</strong> Curuca para contatar fornecedores, negociar e executar compras.</li>
+                  </ul>
+                </li>
+                <li><strong>Aprovação:</strong> Todos os novos fornecedores e produtos deverão ser aprovados pelo Conselho.</li>
+                <li><strong>Busca de Fornecedores:</strong> Intensificar a busca por novos fornecedores com foco em melhores prazos e condições de pagamento.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Novas Parcerias e Expansão (Goianita PRO, Ivana Menezes)</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> A Goianita planeja entrar no mercado B2B (Goianita PRO) e explorar uma parceria com Ivana Menezes para uma linha masculina.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> Os detalhes financeiros da parceria com Ivana Menezes não foram apresentados, e o mix de produtos para a loja masculina ainda não está consolidado.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li><strong>Goianita PRO:</strong> Desenhar um portfólio para o segmento B2B (hotéis, restaurantes, Airbnb) e buscar um profissional com experiência no setor.</li>
+                <li><strong>Parceria Ivana Menezes:</strong> Luiz, Cláudia e Elber devem agendar uma visita conjunta com Ivana Menezes para discutir a implementação de uma linha de produtos masculinos (churrasco, bar, taças) e definir os termos da parceria.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Situação Financeira e Captação de Recursos</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> Foi unanimemente reconhecida a necessidade urgente de capital de giro para compras e para sair do "vermelho". Foram apresentadas duas propostas para o imóvel atual e discutidas opções de financiamento.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> Houve divergência entre Luiz e "Seu Carlos" sobre a melhor forma de capitalizar o imóvel (venda direta para dívida vs. incorporação para investimento em Airbnb). O score financeiro baixo da empresa é um obstáculo para financiamentos tradicionais.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li><strong>Urgência:</strong> Priorizar a captação de recursos para compra de mercadoria e estabilização do caixa.</li>
+                <li><strong>Avaliação de Imóvel:</strong>
+                  <ul>
+                    <li>Identificar qual dos imóveis da empresa (Lote 413, 85, ou o fundo) está juridicamente liberado para ser usado como garantia ou venda.</li>
+                    <li>Solicitar a Daniela (via Curuca) um laudo de avaliação interna do imóvel liberado para subsidiar negociações.</li>
+                  </ul>
+                </li>
+                <li><strong>Propostas de Capitalização:</strong>
+                  <ul>
+                    <li><strong>Venda Direta (Divar):</strong> R$ 4 milhões (abatendo R$ 1.2 milhões de dívida, resultando em R$ 2.8 milhões em caixa).</li>
+                    <li><strong>Incorporação (São Paulo):</strong> Construção de galeria e 10 andares de Airbnb, com parte do pagamento em imóveis ou participação.</li>
+                  </ul>
+                </li>
+                <li><strong>Financiamento:</strong>
+                  <ul>
+                    <li>Contactar o Castor, única instituição financeira identificada com possível flexibilidade para o perfil de crédito da Goianita.</li>
+                    <li>Buscar R$ 500.000 em mercadorias a prazo/consignadas com parceiros para gerar R$ 1 milhão em vendas até janeiro. Curuca e Elber devem listar fornecedores com essas condições.</li>
+                  </ul>
+                </li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Questões Operacionais da Loja Goianita 85 (Layout, Funcionamento, Energia)</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> Planejamento do horário de funcionamento, layout e fluxo de clientes na loja 85 para otimizar vendas e a parceria. A divisão dos custos de energia com o parceiro também foi abordada.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> Debates sobre o layout das bancas e como criar um fluxo forçado para os clientes. "Seu Carlos" questionou a divisão dos custos de energia, dado o sistema solar da Goianita e os reembolsos da Equatorial.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li><strong>Funcionamento:</strong> A loja 85 operará aos sábados e domingos para acompanhar o parceiro.</li>
+                <li><strong>Layout e Fluxo (85):</strong>
+                  <ul>
+                    <li>Transformar a loja 85 em um "outlet" com foco em volume e "pilhas" de produtos.</li>
+                    <li>Setorizar: Presentes (andar superior), louças e volume (andar inferior), linha PRO (hotel) no andar superior.</li>
+                    <li>Reorganizar o fluxo para forçar o cliente a percorrer a loja, fechando a saída à direita. Elber e o Conselho devem ir à loja para projetar e implementar.</li>
+                  </ul>
+                </li>
+                <li><strong>Fachada:</strong> Limpar o ACM da fachada, remover lonas antigas e instalar novo quadro de lona.</li>
+                <li><strong>Energia:</strong> O parceiro pagará uma proporção dos custos totais de energia, independentemente do sistema solar ou dos benefícios de reembolso da Goianita.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Desenvolvimento da Nova Marca/Logo da Goianita</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> A necessidade de modernizar e atualizar a imagem da Goianita para um "próximo passo" foi discutida.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> A principal divergência foi o custo para o desenvolvimento de uma nova logo, com Luiz sugerindo alternativas mais econômicas.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li><strong>Objetivo:</strong> Evoluir e modernizar a marca Goianita.</li>
+                <li><strong>Orçamento:</strong> Buscar soluções de baixo custo para o desenvolvimento da logo, utilizando contatos como Fábio ou Tairê, com possível subsídio de 70% pelo Sebrae.</li>
+                <li><strong>Prazo:</strong> Priorizar a nova logo para a inauguração da Goianita 85, utilizando a logo atual temporariamente na fachada, se necessário.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card flex-item">
+          <h4>Organograma e Conselho Gestor</h4>
+          <ul>
+            <li><strong>Resumo da Discussão:</strong> Foram aprovadas as alterações no organograma, com destaque para a área de compras. A leitura e aprovação do Estatuto do Conselho Gestor foram pautadas para a próxima reunião.</li>
+            <li><strong>Conflitos/Pontos de Divergência:</strong> "Seu Carlos" expressou desconforto com o conceito do Conselho Gestor, e alguns membros, incluindo ele, ainda não haviam lido o estatuto completo.</li>
+            <li><strong>Votação:</strong> Não houve votação formal.</li>
+            <li><strong>DECISÃO FINAL:</strong>
+              <ol>
+                <li>As alterações no organograma, especialmente as relativas ao departamento de compras, estão aprovadas.</li>
+                <li>Todos os membros do Conselho Gestor (Seu Carlos, Cláudia, Elber, Curuca, Débora, Cléber, Luiz) deverão ler o estatuto e o link fornecido por Curuca até segunda-feira, para discussão e aprovação final.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="container fade-in">
+      <div class="card">
+        <h3>5. Plano de Ação</h3>
+        <div class="responsive-table">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>O que (Ação)</th>
+                <th>Quem (Responsável)</th>
+                <th>Cargo</th>
+                <th>Prazo (Quando)</th>
+                <th>Status Inicial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="ID">01</td>
+                <td data-label="Ação">Limpar ACM e fachada da Goianita 85.</td>
+                <td data-label="Responsável">Luiz</td>
+                <td data-label="Cargo">Diretor/Gerente Geral</td>
+                <td data-label="Prazo">Urgente (pré-inauguração)</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">02</td>
+                <td data-label="Ação">Instalar quadro de lona com nome da loja na Goianita 85.</td>
+                <td data-label="Responsável">Luiz</td>
+                <td data-label="Cargo">Diretor/Gerente Geral</td>
+                <td data-label="Prazo">Urgente (pré-inauguração)</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">03</td>
+                <td data-label="Ação">Implementar metodologia 5S na Loja 85.</td>
+                <td data-label="Responsável">Elber, Cléber</td>
+                <td data-label="Cargo">Gestor de Loja, Especialista</td>
+                <td data-label="Prazo">Antes da inauguração</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">04</td>
+                <td data-label="Ação">Revisitar a política comercial (preços e margens).</td>
+                <td data-label="Responsável">Cláudia, Elber, Curuca, Luiz</td>
+                <td data-label="Cargo">Gerencial/Diretor</td>
+                <td data-label="Prazo">15 dias</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">05</td>
+                <td data-label="Ação">Fazer curadoria de novos produtos.</td>
+                <td data-label="Responsável">Conselho (Seu Carlos, Cláudia, Elber)</td>
+                <td data-label="Cargo">Executivo Sênior/Gerencial</td>
+                <td data-label="Prazo">Contínuo</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">06</td>
+                <td data-label="Ação">Realizar curadoria diária de compras.</td>
+                <td data-label="Responsável">Elber</td>
+                <td data-label="Cargo">Gestor de Loja</td>
+                <td data-label="Prazo">Contínuo</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">07</td>
+                <td data-label="Ação">Negociar e realizar compras.</td>
+                <td data-label="Responsável">Curuca</td>
+                <td data-label="Cargo">Dono da Área de Compras</td>
+                <td data-label="Prazo">Contínuo</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">08</td>
+                <td data-label="Ação">Aprovar novos fornecedores e produtos.</td>
+                <td data-label="Responsável">Conselho</td>
+                <td data-label="Cargo">Executivo Sênior/Gerencial</td>
+                <td data-label="Prazo">Contínuo</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">09</td>
+                <td data-label="Ação">Buscar novos fornecedores e revisar os existentes.</td>
+                <td data-label="Responsável">Curuca, Luiz</td>
+                <td data-label="Cargo">Gerencial/Diretor</td>
+                <td data-label="Prazo">Contínuo</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">10</td>
+                <td data-label="Ação">Desenhar portfólio para Goianita PRO (vendas B2B).</td>
+                <td data-label="Responsável">Luiz</td>
+                <td data-label="Cargo">Diretor/Gerente Geral</td>
+                <td data-label="Prazo">A definir</td>
+                <td data-label="Status">Em andamento</td>
+              </tr>
+              <tr>
+                <td data-label="ID">11</td>
+                <td data-label="Ação">Buscar profissional para vendas B2B (hotel/restaurante).</td>
+                <td data-label="Responsável">Luiz</td>
+                <td data-label="Cargo">Diretor/Gerente Geral</td>
+                <td data-label="Prazo">A definir (já em andamento)</td>
+                <td data-label="Status">Em andamento</td>
+              </tr>
+              <tr>
+                <td data-label="ID">12</td>
+                <td data-label="Ação">Agendar visita conjunta com Ivana Menezes para parceria.</td>
+                <td data-label="Responsável">Luiz, Cláudia, Elber</td>
+                <td data-label="Cargo">Diretor/Gerencial</td>
+                <td data-label="Prazo">Urgente</td>
+                <td data-label="Status">A agendar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">13</td>
+                <td data-label="Ação">Identificar imóvel liberado para garantia/venda.</td>
+                <td data-label="Responsável">Daniela (solicitado por Curuca)</td>
+                <td data-label="Cargo">Não identificado</td>
+                <td data-label="Prazo">Urgente</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">14</td>
+                <td data-label="Ação">Obter laudo de avaliação do imóvel liberado.</td>
+                <td data-label="Responsável">Daniela (solicitado por Curuca)</td>
+                <td data-label="Cargo">Não identificado</td>
+                <td data-label="Prazo">Urgente</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">15</td>
+                <td data-label="Ação">Contatar Castor para verificar financiamento.</td>
+                <td data-label="Responsável">Luiz</td>
+                <td data-label="Cargo">Diretor/Gerente Geral</td>
+                <td data-label="Prazo">Urgente</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">16</td>
+                <td data-label="Ação">Buscar R$ 500.000 em produtos a prazo/consignados.</td>
+                <td data-label="Responsável">Curuca, Elber</td>
+                <td data-label="Cargo">Dono da Área de Compras, Gestor Loja</td>
+                <td data-label="Prazo">Curto prazo (p/ gerar R$ 1M até Jan)</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">17</td>
+                <td data-label="Ação">Reorganizar layout e fluxo de clientes na Loja 85.</td>
+                <td data-label="Responsável">Elber, Conselho</td>
+                <td data-label="Cargo">Gestor de Loja, Executivo Sênior/Gerencial</td>
+                <td data-label="Prazo">Antes da inauguração</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">18</td>
+                <td data-label="Ação">Projetar novo logo/marca da Goianita.</td>
+                <td data-label="Responsável">Luiz, Débora</td>
+                <td data-label="Cargo">Diretor/Gerente Marketing</td>
+                <td data-label="Prazo">Urgente (pré-inauguração 85)</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">19</td>
+                <td data-label="Ação">Ler estatuto e link do Conselho Gestor.</td>
+                <td data-label="Responsável">Todos os membros do Conselho</td>
+                <td data-label="Cargo">Executivo Sênior/Gerencial</td>
+                <td data-label="Prazo">Até Segunda-feira</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">20</td>
+                <td data-label="Ação">Discutir e aprovar estatuto e conselho.</td>
+                <td data-label="Responsável">Conselho Gestor</td>
+                <td data-label="Cargo">Executivo Sênior/Gerencial</td>
+                <td data-label="Prazo">Segunda-feira</td>
+                <td data-label="Status">A agendar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">21</td>
+                <td data-label="Ação">Focar na loja 85 e suas mudanças (abrir sab/dom).</td>
+                <td data-label="Responsável">Todos os participantes</td>
+                <td data-label="Cargo">Todos</td>
+                <td data-label="Prazo">Imediato</td>
+                <td data-label="Status">Em andamento</td>
+              </tr>
+              <tr>
+                <td data-label="ID">22</td>
+                <td data-label="Ação">Definir o "O que" do estoque para Black Friday / Queima.</td>
+                <td data-label="Responsável">Débora</td>
+                <td data-label="Cargo">Gerente de Marketing</td>
+                <td data-label="Prazo">Imediato</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">23</td>
+                <td data-label="Ação">Desenvolver estratégia de marketing para queima de estoque.</td>
+                <td data-label="Responsável">Débora</td>
+                <td data-label="Cargo">Gerente de Marketing</td>
+                <td data-label="Prazo">Imediato</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">24</td>
+                <td data-label="Ação">Conversar com Ítalo sobre a presença de equipe Goianita na loja 85.</td>
+                <td data-label="Responsável">Curuca</td>
+                <td data-label="Cargo">Dono da Área de Compras</td>
+                <td data-label="Prazo">Imediato</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">25</td>
+                <td data-label="Ação">Analisar proposta de comodato para loja da T4.</td>
+                <td data-label="Responsável">Luiz</td>
+                <td data-label="Cargo">Diretor/Gerente Geral</td>
+                <td data-label="Prazo">A definir</td>
+                <td data-label="Status">A iniciar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">26</td>
+                <td data-label="Ação">Estar presente na inauguração da loja 85.</td>
+                <td data-label="Responsável">Todos os participantes</td>
+                <td data-label="Cargo">Todos</td>
+                <td data-label="Prazo">Semana da inauguração</td>
+                <td data-label="Status">A agendar</td>
+              </tr>
+              <tr>
+                <td data-label="ID">27</td>
+                <td data-label="Ação">Resolver pendências jurídicas de Recuperação Judicial (RJ).</td>
+                <td data-label="Responsável">Dra. Andréa, Mateus (Advogados)</td>
+                <td data-label="Cargo">Advocacia externa</td>
+                <td data-label="Prazo">Urgente</td>
+                <td data-label="Status">Em andamento</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="container fade-in">
+      <div class="card">
+        <h3>6. Pontos de Atenção e Incertezas (Safety)</h3>
+        <ul>
+          <li><strong>Identidade de "Carlos":</strong> A transcrição apresenta inconsistência entre "Carlos" (dono da área de compras) e "Curuca". Embora a ata assuma que "Curuca" é o indivíduo responsável pelas compras e que "Carlos" seja uma referência a ele nesse contexto, a linha "A preocupação do senhor é muito importante do Carlos e do Curuca" sugere duas pessoas distintas, o que requer clarificação.</li>
+          <li><strong>Venda de Imóvel e Uso do Capital:</strong> Há uma clara divergência de visão entre Luiz e "Seu Carlos" sobre a estratégia de capitalização do imóvel e o destino do dinheiro. A decisão final sobre a venda ou incorporação e o uso dos fundos não foi explicitamente formalizada, gerando uma incerteza sobre o rumo financeiro de longo prazo.</li>
+          <li><strong>Orçamento para Nova Logo:</strong> Embora a necessidade de uma nova marca/logo seja consensual, a aprovação formal do orçamento e da modalidade de desenvolvimento (com ou sem Sebrae) não foi claramente documentada, apenas sugerida como uma solução de baixo custo.</li>
+          <li><strong>Aprovação do Estatuto do Conselho Gestor:</strong> A falta de leitura prévia do estatuto por parte de membros do Conselho, incluindo "Seu Carlos", indica um potencial ponto de resistência ou atraso na formalização da governança.</li>
+          <li><strong>Prazo do 5S Geral:</strong> A implementação da metodologia 5S foi priorizada para a loja 85, mas a aplicação geral nas demais unidades da Goianita não teve um prazo definido, mantendo em aberto a estratégia de organização global.</li>
+          <li><strong>Termos Financeiros da Parceria Ivana Menezes:</strong> Os valores e condições financeiras da potencial parceria com Ivana Menezes para a loja masculina não foram apresentados nem debatidos na reunião, sendo um ponto crucial para a viabilidade da iniciativa.</li>
+          <li><strong>Pendências de RJ:</strong> A persistência das pendências de Recuperação Judicial (RJ) é um fator crítico que impede o acesso a novos créditos e fornecedores. A eficácia e o prazo para a resolução das ações jurídicas em curso não foram garantidos.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Live Consultoria. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const faders = document.querySelectorAll('.fade-in');
+
+      const appearOptions = {
+        threshold: 0.1, /* Elemento visível em 10% */
+        rootMargin: "0px 0px -50px 0px" /* Começa a aparecer 50px antes do final da viewport */
+      };
+
+      const appearOnScroll = new IntersectionObserver(function(
+        entries,
+        appearOnScroll
+      ) {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) {
+            return;
+          } else {
+            entry.target.classList.add('appear');
+            appearOnScroll.unobserve(entry.target);
+          }
+        });
+      },
+      appearOptions);
+
+      faders.forEach(fader => {
+        appearOnScroll.observe(fader);
+      });
+    });
+  </script>
+</body>
+</html>
+```
